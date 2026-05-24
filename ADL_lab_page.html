@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerosystems Dynamics Laboratory | University of Maine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --umaine-blue: #003878;
+    --umaine-blue-mid: #004fa3;
+    --umaine-blue-light: #1a6bbf;
+    --umaine-gold: #b5a36a;
+    --umaine-gold-bright: #d4b96a;
+    --off-white: #f4f2ee;
+    --warm-gray: #e8e4dc;
+    --text-dark: #1a1a1a;
+    --text-mid: #3a3a4a;
+    --text-muted: #6b6b80;
+    --rule: rgba(0,56,120,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--umaine-blue);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+    border-bottom: 2px solid var(--umaine-gold);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.12em;
+    color: #fff; text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--umaine-gold-bright); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.75);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--umaine-gold-bright); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--umaine-blue);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent, transparent 59px,
+        rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent, transparent 59px,
+        rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px
+      );
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--umaine-gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 500; line-height: 1.1;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title-abbr {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 300; letter-spacing: 0.25em;
+    color: var(--umaine-gold); text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 1rem; color: rgba(255,255,255,0.7);
+    max-width: 480px; line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--umaine-gold);
+    color: var(--umaine-blue);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--umaine-gold-bright); transform: translateY(-1px); }
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2; padding: 3rem;
+  }
+  .hero-graphic {
+    width: 100%; max-width: 480px;
+    opacity: 0.9;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--umaine-blue-light); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 500; color: var(--umaine-blue);
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .section-title-rule {
+    width: 48px; height: 3px;
+    background: var(--umaine-gold);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ─── ABOUT / PI ─── */
+  .about-grid {
+    display: grid; grid-template-columns: 340px 1fr; gap: 5rem; align-items: start;
+  }
+  .pi-card {
+    background: var(--umaine-blue);
+    padding: 2.5rem;
+    position: sticky; top: 80px;
+  }
+  .pi-avatar {
+    width: 100%; aspect-ratio: 1;
+    background: var(--umaine-blue-mid);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .pi-avatar-initials {
+    font-family: 'EB Garamond', serif;
+    font-size: 4rem; font-weight: 400;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+  .pi-avatar-note {
+    position: absolute; bottom: 0.75rem; right: 0.75rem;
+    font-size: 0.65rem; color: rgba(255,255,255,0.3);
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.08em;
+  }
+  .pi-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.5rem; font-weight: 500; color: #fff;
+    margin-bottom: 0.25rem;
+  }
+  .pi-title {
+    font-size: 0.8rem; color: var(--umaine-gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.08em; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 1.25rem;
+  }
+  .pi-contact-item {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.8rem; color: rgba(255,255,255,0.65);
+    margin-bottom: 0.6rem; line-height: 1.4;
+  }
+  .pi-contact-item svg { flex-shrink: 0; margin-top: 2px; }
+  .pi-contact-item a { color: rgba(255,255,255,0.65); text-decoration: none; }
+  .pi-contact-item a:hover { color: var(--umaine-gold-bright); }
+  .pi-links {
+    margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .pi-link-btn {
+    display: block; text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--umaine-blue);
+    background: var(--umaine-gold);
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .pi-link-btn:hover { background: var(--umaine-gold-bright); }
+  .pi-link-btn.outline {
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .pi-link-btn.outline:hover { border-color: var(--umaine-gold); color: var(--umaine-gold); }
+
+  .about-bio p {
+    font-size: 1.05rem; color: var(--text-mid);
+    margin-bottom: 1.25rem; line-height: 1.8;
+  }
+  .about-bio strong { color: var(--umaine-blue); font-weight: 600; }
+
+  .edu-grid {
+    margin-top: 2.5rem; display: grid; gap: 0;
+  }
+  .edu-item {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 1rem; align-items: start;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .edu-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 600; color: var(--umaine-gold);
+    letter-spacing: 0.05em; padding-top: 2px;
+  }
+  .edu-degree { font-weight: 600; color: var(--text-dark); font-size: 0.95rem; }
+  .edu-school { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+  /* ─── RESEARCH ─── */
+  #research { background: #fff; }
+  .research-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: var(--rule);
+  }
+  .research-card {
+    background: #fff;
+    padding: 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .research-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--umaine-gold);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s;
+  }
+  .research-card:hover { background: #f8f7f4; }
+  .research-card:hover::before { transform: scaleY(1); }
+  .research-icon {
+    width: 44px; height: 44px; margin-bottom: 1.25rem;
+    color: var(--umaine-blue);
+  }
+  .research-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--umaine-blue); margin-bottom: 0.75rem;
+  }
+  .research-card p {
+    font-size: 0.88rem; color: var(--text-muted); line-height: 1.7;
+  }
+  .methods-section { margin-top: 4rem; }
+  .methods-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 1.5rem;
+    border: 1px solid var(--rule);
+  }
+  .method-col { padding: 2rem; border-right: 1px solid var(--rule); }
+  .method-col:last-child { border-right: none; }
+  .method-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--umaine-gold); margin-bottom: 1rem;
+  }
+  .method-col ul { list-style: none; }
+  .method-col ul li {
+    font-size: 0.88rem; color: var(--text-mid);
+    padding: 0.4rem 0; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .method-col ul li:last-child { border-bottom: none; }
+  .method-col ul li::before {
+    content: ''; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--umaine-blue-light); flex-shrink: 0;
+  }
+
+  /* ─── PUBLICATIONS ─── */
+  #publications { background: var(--umaine-blue); }
+  #publications .section-label { color: var(--umaine-gold); }
+  #publications .section-title { color: #fff; }
+  #publications .section-title-rule { background: var(--umaine-gold); }
+
+  .pub-tabs {
+    display: flex; gap: 0; margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .pub-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); padding: 0.75rem 1.5rem;
+    cursor: pointer; border: none; background: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color 0.2s;
+  }
+  .pub-tab.active { color: var(--umaine-gold); border-bottom-color: var(--umaine-gold); }
+  .pub-tab:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+  .pub-list { display: none; }
+  .pub-list.active { display: block; }
+
+  .pub-item {
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 1.25rem; align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .pub-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; color: var(--umaine-gold); font-weight: 700;
+    text-align: right; padding-top: 3px;
+  }
+  .pub-title { font-size: 0.92rem; color: #fff; font-weight: 500; margin-bottom: 0.3rem; line-height: 1.5; }
+  .pub-meta { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .pub-journal { color: var(--umaine-gold); font-style: italic; }
+
+  /* ─── STUDENTS ─── */
+  #students { background: var(--warm-gray); }
+  .students-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .student-card {
+    background: #fff;
+    padding: 1.75rem;
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    border-left: 3px solid transparent;
+    transition: border-color 0.25s;
+  }
+  .student-card:hover { border-left-color: var(--umaine-blue); }
+  .student-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--umaine-blue);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'EB Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.6);
+  }
+  .student-name { font-weight: 600; color: var(--umaine-blue); font-size: 0.95rem; }
+  .student-degree {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--umaine-gold); margin: 0.2rem 0 0.4rem;
+  }
+  .student-topic { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+  .student-exp {
+    font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;
+    font-style: italic;
+  }
+
+  .join-box {
+    background: var(--umaine-blue);
+    padding: 3rem;
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+  }
+  .join-box h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.6rem; font-weight: 500; color: #fff; margin-bottom: 0.5rem;
+  }
+  .join-box p { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+  .join-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--umaine-gold); color: var(--umaine-blue);
+    padding: 1rem 2.5rem; text-decoration: none; white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .join-btn:hover { background: var(--umaine-gold-bright); }
+
+  /* ─── PATENT ─── */
+  .patent-box {
+    margin-top: 5rem;
+    background: var(--off-white);
+    border: 1px solid var(--rule);
+    padding: 2.5rem 3rem;
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
+  }
+  .patent-badge {
+    width: 80px; height: 80px; background: var(--umaine-blue);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .patent-badge svg { color: var(--umaine-gold); }
+  .patent-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--umaine-blue-light); margin-bottom: 0.4rem;
+  }
+  .patent-title { font-size: 1rem; font-weight: 600; color: var(--umaine-blue); margin-bottom: 0.5rem; }
+  .patent-num { font-size: 0.8rem; color: var(--text-muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.05em; }
+  .patent-desc { font-size: 0.85rem; color: var(--text-mid); margin-top: 0.5rem; line-height: 1.6; }
+
+  /* ─── GRANTS ─── */
+  #grants { background: #fff; }
+  .grant-item {
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start;
+  }
+  .grant-item:last-child { border-bottom: 1px solid var(--rule); }
+  .grant-title { font-size: 0.95rem; font-weight: 600; color: var(--umaine-blue); margin-bottom: 0.3rem; }
+  .grant-agency {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--umaine-gold); margin-bottom: 0.5rem;
+  }
+  .grant-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .grant-amount {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--umaine-blue);
+    white-space: nowrap;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--umaine-blue); padding-bottom: 0; }
+  #contact .section-label { color: var(--umaine-gold); }
+  #contact .section-title { color: #fff; }
+  #contact .section-title-rule { background: var(--umaine-gold); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 5rem; }
+  .contact-info p { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px; background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-detail-text { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .contact-detail-text a { color: var(--umaine-gold); text-decoration: none; }
+  .contact-detail-text a:hover { text-decoration: underline; }
+  .contact-detail-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 0.2rem;
+  }
+
+  .contact-map {
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 280px;
+    position: relative; overflow: hidden;
+  }
+  .contact-map-inner { text-align: center; }
+  .contact-map-inner svg { color: var(--umaine-gold); margin-bottom: 1rem; }
+  .contact-map-inner p { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+  .contact-map-addr {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 500; letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.8); margin-bottom: 0.25rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #001f42;
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-logo span { color: var(--umaine-gold); }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0; animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-eyebrow  { animation-delay: 0.1s; }
+  .hero-title    { animation-delay: 0.25s; }
+  .hero-title-abbr { animation-delay: 0.35s; }
+  .hero-desc     { animation-delay: 0.45s; }
+  .hero-cta      { animation-delay: 0.6s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .pi-card { position: static; }
+    .research-grid { grid-template-columns: 1fr; }
+    .methods-grid { grid-template-columns: 1fr; }
+    .method-col { border-right: none; border-bottom: 1px solid var(--rule); }
+    .students-grid { grid-template-columns: 1fr; }
+    .join-box { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .patent-box { grid-template-columns: 1fr; }
+    .container { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ADL <span>·</span> UMaine</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#students">People</a></li>
+    <li><a href="#grants">Grants</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">University of Maine · Mechanical Engineering</div>
+    <h1 class="hero-title">Aerosystems Dynamics Laboratory</h1>
+    <div class="hero-title-abbr">ADL</div>
+    <p class="hero-desc">
+      Advancing aerospace systems through integrated experimental testing and computational modeling — from bio-inspired UAV flight to aerodynamics in challenging environments.
+    </p>
+    <a href="#research" class="hero-cta">
+      Explore Our Research
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <!-- Decorative SVG airfoil/flow diagram -->
+    <svg class="hero-graphic" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+      <!-- Streamlines -->
+      <g stroke="rgba(181,163,106,0.15)" stroke-width="1" fill="none">
+        <path d="M20,80 Q180,70 240,120 Q310,175 460,160"/>
+        <path d="M20,110 Q170,100 240,150 Q315,205 460,195"/>
+        <path d="M20,140 Q160,130 240,180 Q320,235 460,230"/>
+        <path d="M20,170 Q155,165 240,210 Q325,260 460,260"/>
+        <path d="M20,200 Q155,200 240,240 Q325,285 460,285"/>
+        <path d="M20,360 Q160,350 240,320 Q320,290 460,305"/>
+        <path d="M20,390 Q170,385 240,355 Q315,320 460,330"/>
+        <path d="M20,420 Q180,415 240,390 Q310,360 460,360"/>
+        <path d="M20,450 Q185,445 240,425 Q310,395 460,390"/>
+      </g>
+      <!-- Wing profile -->
+      <g>
+        <path d="M80,285 Q140,195 260,240 Q340,265 420,258 L420,268 Q340,278 260,255 Q140,210 80,295 Z"
+              fill="rgba(0,56,120,0.8)" stroke="rgba(181,163,106,0.6)" stroke-width="1.5"/>
+      </g>
+      <!-- Stagnation / leading edge dot -->
+      <circle cx="80" cy="290" r="4" fill="rgba(181,163,106,0.8)"/>
+      <!-- Flow arrows -->
+      <g stroke="rgba(181,163,106,0.3)" stroke-width="1" fill="rgba(181,163,106,0.3)">
+        <line x1="30" y1="240" x2="60" y2="240"/><polygon points="60,237 67,240 60,243"/>
+        <line x1="30" y1="270" x2="60" y2="270"/><polygon points="60,267 67,270 60,273"/>
+        <line x1="30" y1="300" x2="60" y2="300"/><polygon points="60,297 67,300 60,303"/>
+        <line x1="30" y1="330" x2="60" y2="330"/><polygon points="60,327 67,330 60,333"/>
+      </g>
+      <!-- Vortex / wake indication -->
+      <g stroke="rgba(181,163,106,0.2)" stroke-width="1" fill="none">
+        <path d="M425,255 Q450,240 460,255 Q450,270 425,265"/>
+        <path d="M432,252 Q462,235 472,255 Q462,275 432,268"/>
+      </g>
+      <!-- Corner decoration -->
+      <rect x="420" y="20" width="40" height="40" fill="none" stroke="rgba(181,163,106,0.15)" stroke-width="1"/>
+      <rect x="425" y="25" width="30" height="30" fill="none" stroke="rgba(181,163,106,0.1)" stroke-width="1"/>
+      <text x="440" y="43" font-family="monospace" font-size="7" fill="rgba(181,163,106,0.3)" text-anchor="middle">Re &lt; 1e5</text>
+      <!-- Bottom label -->
+      <text x="240" y="465" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.15)" text-anchor="middle" letter-spacing="3">APPLIED AERODYNAMICS</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT / PI -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <!-- PI Card -->
+      <div>
+        <div class="pi-card">
+          <div class="pi-avatar">
+            <span class="pi-avatar-initials">AA</span>
+            <span class="pi-avatar-note">Photo coming soon</span>
+          </div>
+          <div class="pi-name">Ahmed Aboelezz, PhD</div>
+          <div class="pi-title">Principal Investigator</div>
+          <div class="pi-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div><a href="mailto:ahmed.aboelezz@maine.edu">ahmed.aboelezz@maine.edu</a></div>
+          </div>
+          <div class="pi-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>217 Ferland EEDC, 75 Long Road<br>Orono, ME 04469</div>
+          </div>
+          <div class="pi-contact-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>+1 575-418-1901</div>
+          </div>
+          <div class="pi-links">
+            <a href="https://www.linkedin.com/in/ahmed-aboelezz" target="_blank" class="pi-link-btn">LinkedIn Profile</a>
+            <a href="https://scholar.google.com" target="_blank" class="pi-link-btn outline">Google Scholar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="about-bio">
+        <div class="section-label">Principal Investigator</div>
+        <h2 class="section-title">Ahmed Aboelezz, PhD</h2>
+        <div class="section-title-rule"></div>
+
+        <p>
+          Dr. Ahmed Aboelezz is an <strong>Assistant Professor of Mechanical Engineering</strong> at the University of Maine and the founder of the Aerosystems Dynamics Laboratory. His research bridges <strong>experimental aerodynamics</strong> and <strong>high-fidelity computational modeling</strong> to study flight systems in unconventional and challenging environments.
+        </p>
+        <p>
+          His current research program focuses on <strong>bio-inspired flight and UAV systems</strong>, encompassing aerodynamic performance of avian wing patterns, intrinsically safe drone propulsion for hazardous environments, and advanced flow control for aerospace systems. He also holds a US patent for a bio-inspired aircraft surface coloration system.
+        </p>
+        <p>
+          Prior to joining UMaine in August 2024, Dr. Aboelezz conducted doctoral research at <strong>New Mexico Tech</strong> funded by the National Institute for Occupational Safety &amp; Health (NIOSH) and the Alpha Foundation, and served as a Research and Teaching Assistant at the Institute of Aviation Engineering and Technology in Egypt. He has led and contributed to projects funded by NIOSH, SCEYE, the Alpha Foundation, and NASA (MSGC).
+        </p>
+
+        <!-- Education -->
+        <div class="section-label" style="margin-top:2.5rem">Education</div>
+        <div class="edu-grid">
+          <div class="edu-item">
+            <div class="edu-year">2021–2024</div>
+            <div>
+              <div class="edu-degree">Ph.D. in Mechanical Engineering</div>
+              <div class="edu-school">New Mexico Institute of Mining and Technology, USA</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2017–2023</div>
+            <div>
+              <div class="edu-degree">Ph.D. in Aerospace Engineering</div>
+              <div class="edu-school">Cairo University, Egypt</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2013–2016</div>
+            <div>
+              <div class="edu-degree">M.S. in Aerospace Engineering</div>
+              <div class="edu-school">Cairo University, Egypt</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2011–2012</div>
+            <div>
+              <div class="edu-degree">M.Eng. in Renewable Energy</div>
+              <div class="edu-school">Ain Shams University, Egypt</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-year">2010</div>
+            <div>
+              <div class="edu-degree">B.S. in Aeronautical Engineering</div>
+              <div class="edu-school">Institute of Aviation Engineering and Technology, Egypt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Research Focus</h2>
+    <div class="section-title-rule"></div>
+
+    <div class="research-grid">
+      <div class="research-card">
+        <svg class="research-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9M3 12c0 4.97 4.03 9 9 9s9-4.03 9-9M12 3c-2 2.5-3 5-3 9s1 6.5 3 9M12 3c2 2.5 3 5 3 9s-1 6.5-3 9"/></svg>
+        <h3>Applied Aerodynamics</h3>
+        <p>Wind tunnel experimentation, flow diagnostics, and CFD-based analysis for aerodynamic performance assessment and model validation across a wide range of Reynolds numbers.</p>
+      </div>
+      <div class="research-card">
+        <svg class="research-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <h3>Unconventional Aircraft Design</h3>
+        <p>Aerodynamic and flight-dynamic analysis of non-traditional aircraft configurations, including novel UAV concepts, bio-inspired designs, and stratospheric airships.</p>
+      </div>
+      <div class="research-card">
+        <svg class="research-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <h3>Unsteady Aerodynamics &amp; Flight Dynamics</h3>
+        <p>Investigation of nonlinear and unsteady aerodynamic effects and their coupling with aircraft dynamics, stability, and control — with applications to MAVs and UAV systems.</p>
+      </div>
+      <div class="research-card">
+        <svg class="research-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16V12"/><path d="M12 8h.01"/></svg>
+        <h3>Bio-Inspired Aerodynamics</h3>
+        <p>Applying biological principles — from avian wing coloration to morphological adaptations — to understand and improve aerodynamic performance and design efficiency.</p>
+      </div>
+      <div class="research-card">
+        <svg class="research-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <h3>Drone Propulsion in Hazardous Environments</h3>
+        <p>Design and validation of intrinsically safe propulsion systems for underground mining and other challenging environments, meeting MSHA and industry safety standards.</p>
+      </div>
+      <div class="research-card">
+        <svg class="research-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v6h-6"/></svg>
+        <h3>Sustainable Energy Systems</h3>
+        <p>Wind turbine design and optimization for sustainable applications — including novel VAWT configurations, passive flow control, and AI-assisted performance modeling.</p>
+      </div>
+    </div>
+
+    <div class="methods-section">
+      <div class="section-label">Laboratory Capabilities</div>
+      <div class="methods-grid">
+        <div class="method-col">
+          <h4>Experimental Methods</h4>
+          <ul>
+            <li>Wind tunnel testing and aerodynamic characterization</li>
+            <li>Flow visualization and diagnostics</li>
+            <li>Force and moment measurement (sting balance)</li>
+            <li>Dust tunnel and particle deposition studies</li>
+            <li>UAV flight testing and system identification</li>
+          </ul>
+        </div>
+        <div class="method-col">
+          <h4>Computational Methods</h4>
+          <ul>
+            <li>High-fidelity CFD and reduced-order modeling</li>
+            <li>Aerodynamics–flight dynamics coupling</li>
+            <li>Physics-informed neural networks (PINN)</li>
+            <li>Surrogate optimization and AI modeling</li>
+            <li>Nonlinear flight simulation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patent -->
+    <div class="patent-box">
+      <div class="patent-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="patent-label">US Patent</div>
+        <div class="patent-title">Systems and Methods for Aircraft Wing Surfaces with Aerodynamic Patterns</div>
+        <div class="patent-num">US20240326989A1</div>
+        <div class="patent-desc">The Bio-Inspired Coloration patent introduces a nature-inspired surface coloration system for aircraft designed to enhance aerodynamic efficiency and reduce operating costs, drawing on biological patterns to improve flow behavior beyond aesthetics.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-label">Scholarly Output</div>
+    <h2 class="section-title">Publications</h2>
+    <div class="section-title-rule"></div>
+
+    <div class="pub-tabs">
+      <button class="pub-tab active" onclick="showPubs('journals', this)">Journal Articles</button>
+      <button class="pub-tab" onclick="showPubs('conferences', this)">Conference Papers</button>
+    </div>
+
+    <div id="pubs-journals" class="pub-list active">
+      <div class="pub-item">
+        <div class="pub-num">J9</div>
+        <div>
+          <div class="pub-title">Novel performance enhancement of straight blade vertical axis wind turbines through crossflow fan integration</div>
+          <div class="pub-meta">Aboelezz, A., Ghali, H., El-Bayoumi, G., &amp; Abdelrahman, M. M. (2023) · <span class="pub-journal">Sustainable Energy Technologies and Assessments</span>, 60, 103440</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J8</div>
+        <div>
+          <div class="pub-title">Effects of Avian Wings Color Patterns on Their Flight Performance: Experimental and Computational Studies</div>
+          <div class="pub-meta">Aboelezz, A., Herkenhoff, B., &amp; Hassanalian, M. (2023) · <span class="pub-journal">Journal of Bionic Engineering</span>, 20(2), 683–710</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J7</div>
+        <div>
+          <div class="pub-title">Intrinsically Safe Drone Propulsion System for Underground Coal Mining Applications: Computational and Experimental Studies</div>
+          <div class="pub-meta">Aboelezz, A., Wetz, D., Lehr, J., Roghanchi, P., &amp; Hassanalian, M. (2023) · <span class="pub-journal">Drones</span>, 7(1), 44</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J6</div>
+        <div>
+          <div class="pub-title">Electric vehicle battery charging framework using artificial intelligence modeling of a small wind turbine based on experimental characterization</div>
+          <div class="pub-meta">Aboelezz, A., Makeen, P., Ghali, H. A., Elbayomi, G., &amp; Abdelrahman, M. M. (2022) · <span class="pub-journal">Clean Technologies and Environmental Policy</span></div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J5</div>
+        <div>
+          <div class="pub-title">A novel VAWT passive flow control numerical and experimental investigations: Guided Vane Airfoil Wind Turbine</div>
+          <div class="pub-meta">Aboelezz, A., Ghali, H., Elbayomi, G., &amp; Madboli, M. (2022) · <span class="pub-journal">Ocean Engineering</span>, 257, 111704</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J4</div>
+        <div>
+          <div class="pub-title">Nonlinear flight dynamics and control of a fixed-wing Micro Air Vehicle: Numerical, system identification and experimental investigations</div>
+          <div class="pub-meta">Aboelezz, A., Mohamady, O., Hassanalian, M., &amp; Elhadidi, B. (2021) · <span class="pub-journal">Journal of Intelligent &amp; Robotic Systems</span>, 101(3)</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J3</div>
+        <div>
+          <div class="pub-title">Design, experimental investigation, and nonlinear flight dynamics with atmospheric disturbances of a fixed-wing micro air vehicle</div>
+          <div class="pub-meta">Aboelezz, A., Hassanalian, M., Desoki, A., Elhadidi, B., &amp; El-Bayoumi, G. (2020) · <span class="pub-journal">Aerospace Science and Technology</span>, 97, 105636</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J2</div>
+        <div>
+          <div class="pub-title">Wind tunnel calibration, corrections, and experimental validation for fixed-wing micro air vehicles measurements</div>
+          <div class="pub-meta">Aboelezz, A., Elqudsi, Y., Hassanalian, M., &amp; Desoki, A. (2020) · <span class="pub-journal">Aviation</span>, 23(4), 104–113</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">J1</div>
+        <div>
+          <div class="pub-title">Low-Speed Wind Tunnel Design and Optimization Using Computational Techniques and Experimental Validation</div>
+          <div class="pub-meta">Aboelezz, A. (2019) · <span class="pub-journal">Incas Bulletin</span>, 11(2), 3–13</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pubs-conferences" class="pub-list">
+      <div class="pub-item"><div class="pub-num">C15</div><div><div class="pub-title">Flow visualization using smoke wire technique and laser beam</div><div class="pub-meta">Ahmed, H., Mohamed, A., &amp; Ahmed, E. (2015) · <span class="pub-journal">8th Ankara International Aerospace Conference</span>, METU, Turkey</div></div></div>
+      <div class="pub-item"><div class="pub-num">C14</div><div><div class="pub-title">Micro Air Vehicle Nonlinear Simulation</div><div class="pub-meta">Aboelezz, A., Desoki, A., Elhadidi, B., &amp; El-Bayoumi, G. (2017) · <span class="pub-journal">ASAT-17</span>, doi: 10.21608/asat.2017.22456</div></div></div>
+      <div class="pub-item"><div class="pub-num">C13</div><div><div class="pub-title">Low Speed Wind Tunnel Design and Optimization Using Computational Techniques</div><div class="pub-meta">Aboelezz, A. (2018) · <span class="pub-journal">13th International Conference of Fluid Dynamics</span>, Cairo, Egypt</div></div></div>
+      <div class="pub-item"><div class="pub-num">C12</div><div><div class="pub-title">Sting Balance Calibration for Low Reynolds Number Measurements</div><div class="pub-meta">Aboelezz, A., Desoki, A., Elhadidi, B., &amp; El-Bayoumi, G. (2018) · <span class="pub-journal">13th International Conference of Fluid Dynamics</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C11</div><div><div class="pub-title">Bluebird Micro Aerial Vehicle Design and Experimental Investigation</div><div class="pub-meta">Aboelezz, A., Desoki, A., Elhadidi, B., &amp; El-Bayoumi, G. (2018) · <span class="pub-journal">13th International Conference of Fluid Dynamics</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C10</div><div><div class="pub-title">Integrated Online Wind Tunnel Experiments and Assessment for Contingency Scenario</div><div class="pub-meta">Aboelezz, A., Makeen, P., &amp; Ghali, H. (2020) · <span class="pub-journal">ICBL Conference</span>, Springer</div></div></div>
+      <div class="pub-item"><div class="pub-num">C9</div><div><div class="pub-title">Drones for Venus Exploration: Energy Harvesting Mechanisms and Thermal-based Flight Control</div><div class="pub-meta">Rubin, Z., Aboelezz, A., Herkenhoff, B., &amp; Hassanalian, M. (2021) · <span class="pub-journal">AIAA Scitech 2021</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C8</div><div><div class="pub-title">Insight into Color Effects of Migratory Monarch Butterflies on Their Flight Performance</div><div class="pub-meta">Maestas, S., Martinez-Ponce, J., Aboelezz, A. et al. (2021) · <span class="pub-journal">AIAA Scitech 2021</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C7</div><div><div class="pub-title">Heated Boundary Layer and Aerodynamic Efficiency of Airfoils: Birds Coloration and Bioinspiration</div><div class="pub-meta">Aboelezz, A., Rubin, Z., &amp; Hassanalian, M. (2021) · <span class="pub-journal">AIAA Scitech 2021</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C6</div><div><div class="pub-title">Design and Manufacturing of Dust Tunnel for Respirable Dust Characterization Investigations</div><div class="pub-meta">Aboelezz, A., Hassanalian, M., &amp; Roghanchi, P. (2021) · <span class="pub-journal">AIAA AVIATION 2021</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C5</div><div><div class="pub-title">System Identification and Neural Network Model Predictive Control of a Fixed-Wing Micro Air Vehicle</div><div class="pub-meta">Aboelezz, A., &amp; Hassanalian, M. (2021) · <span class="pub-journal">AIAA AVIATION 2021</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C4</div><div><div class="pub-title">Ducted Fan Experimental Investigation and Shape Optimization Using Computational Fluid Dynamics</div><div class="pub-meta">Aboelezz, A., Abdulrahman, Y., Hamada, A., &amp; Hassanalian, M. (2022) · <span class="pub-journal">AIAA SCITECH 2022</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C3</div><div><div class="pub-title">A Discussion of the Design and Development of an Intrinsically Safe Drone for Underground Mining Applications</div><div class="pub-meta">Aboelezz, A., Roghanchi, P., &amp; Hassanalian, M. (2022) · <span class="pub-journal">AIAA AVIATION 2022</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C2</div><div><div class="pub-title">Interactive Online Aerodynamics Experiment: Lift and Drag on an Aerofoil Wing</div><div class="pub-meta">Aboelezz, A., Makeen, P., &amp; Ghali, H. (2022) · <span class="pub-journal">AI and Online Engineering, 19th Proceedings</span></div></div></div>
+      <div class="pub-item"><div class="pub-num">C1</div><div><div class="pub-title">Teaching Control System Using Online Mixed-Reality Experiment During and After COVID-19 Era</div><div class="pub-meta">Makeen, P., Aboelezz, A., &amp; Ghali, H. (2022) · <span class="pub-journal">AI and Online Engineering, 19th Proceedings</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE / STUDENTS -->
+<section id="students">
+  <div class="container">
+    <div class="section-label">The Team</div>
+    <h2 class="section-title">Graduate Students</h2>
+    <div class="section-title-rule"></div>
+
+    <div class="students-grid">
+      <div class="student-card">
+        <div class="student-avatar">DF</div>
+        <div>
+          <div class="student-name">Dylan Freeman</div>
+          <div class="student-degree">M.S. Candidate</div>
+          <div class="student-topic">Wind wall for advanced air mobility testing (Applied Aerodynamics)</div>
+          <div class="student-exp">Expected: Fall 2026</div>
+        </div>
+      </div>
+      <div class="student-card">
+        <div class="student-avatar">AT</div>
+        <div>
+          <div class="student-name">Ata Turgut</div>
+          <div class="student-degree">M.S. Candidate</div>
+          <div class="student-topic">Surrogate optimization of bladeless propulsion systems (Applied Aerodynamics)</div>
+          <div class="student-exp">Expected: Fall 2026</div>
+        </div>
+      </div>
+      <div class="student-card">
+        <div class="student-avatar">AK</div>
+        <div>
+          <div class="student-name">Ahmed Kandil</div>
+          <div class="student-degree">Ph.D. Candidate</div>
+          <div class="student-topic">Thermal flow control (Applied Aerodynamics)</div>
+          <div class="student-exp">Expected: Fall 2029</div>
+        </div>
+      </div>
+      <div class="student-card">
+        <div class="student-avatar">YM</div>
+        <div>
+          <div class="student-name">Yousef Meligy</div>
+          <div class="student-degree">Ph.D. Candidate</div>
+          <div class="student-topic">Physics-informed neural networks for flow field reconstruction (Applied Aerodynamics)</div>
+          <div class="student-exp">Expected: Fall 2029</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="join-box">
+      <div>
+        <h3>Join the Laboratory</h3>
+        <p>ADL welcomes prospective graduate students (M.S. and Ph.D.) with interests in aerodynamics, CFD, flight dynamics, or experimental methods. We also welcome research collaborations with academic, industry, and government partners.</p>
+      </div>
+      <a href="mailto:ahmed.aboelezz@maine.edu" class="join-btn">Get in Touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GRANTS -->
+<section id="grants">
+  <div class="container">
+    <div class="section-label">Funding</div>
+    <h2 class="section-title">Grants &amp; Funded Projects</h2>
+    <div class="section-title-rule"></div>
+
+    <div class="grant-item">
+      <div>
+        <div class="grant-agency">NASA · MSGC</div>
+        <div class="grant-title">Interdisciplinary Innovation in SLA-Printed Composites: Advancing Aerospace Materials and Workforce Development for Space Exploration and Earth Observation</div>
+        <div class="grant-desc">Seed project to develop high-performance SLA-printed composite materials incorporating lunar/Martian regolith, piezoelectric fillers, and graphene-based nanomaterials for UAV and aerospace applications. Involves UAV integration and wind tunnel testing in collaboration with UMaine Chemistry, Mechanical Engineering, and the Roux Institute.</div>
+      </div>
+      <div class="grant-amount">$37,000</div>
+    </div>
+    <div class="grant-item">
+      <div>
+        <div class="grant-agency">Alpha Foundation</div>
+        <div class="grant-title">Design and Manufacturing of a Permissible Drone for Underground Coal Mine Applications</div>
+        <div class="grant-desc">Led the design and manufacturing of a permissible drone meeting MSHA industry safety standards for underground coal mine inspection applications. Resulted in a functional prototype.</div>
+      </div>
+      <div class="grant-amount" style="font-size:1rem;color:var(--text-muted)">Funded</div>
+    </div>
+    <div class="grant-item">
+      <div>
+        <div class="grant-agency">NIOSH</div>
+        <div class="grant-title">Investigation of Coal Dust Particle Deposition in Mine Workers' Lungs</div>
+        <div class="grant-desc">Contributed to research using experimental and computational methods to characterize respirable coal dust deposition mechanisms in lung airways, informing occupational health standards for mine workers.</div>
+      </div>
+      <div class="grant-amount" style="font-size:1rem;color:var(--text-muted)">Funded</div>
+    </div>
+    <div class="grant-item">
+      <div>
+        <div class="grant-agency">SCEYE</div>
+        <div class="grant-title">Propulsion System Design for Stratospheric Airship</div>
+        <div class="grant-desc">Led a research group tasked with designing the propulsion system for a stratospheric airship, covering weight estimation, sizing, flight dynamic modeling, propulsion configuration, and flight testing of the model.</div>
+      </div>
+      <div class="grant-amount" style="font-size:1rem;color:var(--text-muted)">Funded</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Reach Us</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-title-rule"></div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>The Aerosystems Dynamics Laboratory is part of the Department of Mechanical Engineering at the University of Maine. We welcome inquiries from prospective students, collaborators, and industry partners.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(181,163,106,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-text"><a href="mailto:ahmed.aboelezz@maine.edu">ahmed.aboelezz@maine.edu</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(181,163,106,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Office</div>
+              <div class="contact-detail-text">217 Ferland EEDC<br>75 Long Road, Orono, ME 04469</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(181,163,106,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-text">+1 575-418-1901</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(181,163,106,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">LinkedIn</div>
+              <div class="contact-detail-text"><a href="https://www.linkedin.com/in/ahmed-aboelezz" target="_blank">Ahmed Aboelezz</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-map">
+        <div class="contact-map-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="contact-map-addr">Ferland EEDC, Rm 217</div>
+          <p style="margin-bottom:0.25rem">University of Maine</p>
+          <p>Orono, ME 04469</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Aerosystems Dynamics <span>Laboratory</span> · UMaine</div>
+    <div class="footer-copy">© 2025 Ahmed Aboelezz · Department of Mechanical Engineering</div>
+  </footer>
+</section>
+
+<script>
+  function showPubs(tab, btn) {
+    document.querySelectorAll('.pub-list').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.pub-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('pubs-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 68, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.research-card, .student-card, .pub-item, .grant-item, .edu-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
